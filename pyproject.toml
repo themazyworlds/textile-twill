@@ -1,0 +1,68 @@
+[project]
+name = "textile-twill"
+version = "0.1.0"
+description = "Textile Twill • Lightweight Python SDK & Twill MCP Bridge for Textile"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "themazyworlds", email = "meerahemant9086@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anyio>=4.16.0",
+    "mcp>=2.0.0",
+    "orjson>=3.13.0",
+]
+
+[project.scripts]
+textile-twill = "twill.server:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "twill"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+asyncio_default_fixture_loop_scope = "function"
+
+[dependency-groups]
+dev = [
+    "deptry>=0.25.1",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "refurb>=2.3.1",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "BLE", "S", "PL", "SIM", "ARG", "PIE", "B", "RUF", "PTH", "RET", "C901"]
+ignore = ["S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S108", "ARG", "PLC0415", "PLR2004", "PLR0913", "PLR0915", "E501"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+include = ["src", "tests"]
+extraPaths = ["src"]
+pythonVersion = "3.12"
+pythonPlatform = "Linux"
+
+[tool.refurb]
+enable_all = true
+python_version = "3.12"
+ignore = ["FURB120"]
+
+[tool.deptry]
+known_first_party = ["twill"]
